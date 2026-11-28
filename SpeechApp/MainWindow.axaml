@@ -1,5 +1,104 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SpeechApp.MainWindow"
-        Title="SpeechApp" Width="1000" Height="680">
+        Title="SpeechApp – Metin ve Ses"
+        Width="1040" Height="700" MinWidth="860" MinHeight="580"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F8">
+
+    <Window.Styles>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#D5DBE1" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="Foreground" Value="#66717C" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Margin="16">
+
+        <Border x:Name="StatusBar" CornerRadius="6" Padding="10">
+            <TextBlock x:Name="StatusText" Foreground="White" FontSize="15" FontWeight="Bold"
+                       HorizontalAlignment="Center" />
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="14">
+
+            <!-- Metin → Ses -->
+            <Border Classes="card">
+                <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+                    <TextBlock Classes="title" Text="Metni Sesli Oku (Text-to-Speech)" />
+
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,140" ColumnSpacing="8">
+                        <TextBlock Text="Ses" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" x:Name="VoiceBox" HorizontalAlignment="Stretch" />
+                        <TextBlock Grid.Column="2" x:Name="RateText" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        <Slider Grid.Column="3" x:Name="RateSlider" Minimum="0.5" Maximum="2" Value="1"
+                                TickFrequency="0.25" IsSnapToTickEnabled="True" />
+                    </Grid>
+
+                    <TextBox Grid.Row="2" x:Name="TtsTextBox" AcceptsReturn="True" TextWrapping="Wrap"
+                             PlaceholderText="Okunacak metni buraya yazın..."
+                             VerticalContentAlignment="Top" FontSize="15" />
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="SpeakButton" Content="▶ Oku" Click="SpeakButton_Click" />
+                        <Button x:Name="PauseButton" Content="⏸ Duraklat" Click="PauseButton_Click" />
+                        <Button x:Name="StopSpeakingButton" Content="■ Durdur" Click="StopSpeakingButton_Click" />
+                        <Button x:Name="ClearTextButton" Content="Temizle" Click="ClearTextButton_Click" />
+                        <Button x:Name="SaveTextButton" Content="Kaydet (.txt)" Click="SaveTextButton_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Ses → Metin -->
+            <Border Grid.Column="1" Classes="card">
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="10">
+                    <TextBlock Classes="title" Text="Konuşmayı Yazıya Çevir (Speech-to-Text)" />
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="ListenButton" Content="● Dinlemeyi Başlat" Click="ListenButton_Click" />
+                        <Button x:Name="StopListeningButton" Content="■ Durdur ve Çevir" Click="StopListeningButton_Click" />
+                        <Button x:Name="ClearTranscriptButton" Content="Temizle" Click="ClearTranscriptButton_Click" />
+                        <Button x:Name="SaveTranscriptButton" Content="Kaydet (.txt)" Click="SaveTranscriptButton_Click" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <TextBlock Text="Mikrofon" VerticalAlignment="Center" />
+                        <ProgressBar Grid.Column="1" x:Name="LevelBar" Minimum="0" Maximum="1" Height="10" />
+                        <TextBlock Grid.Column="2" x:Name="ElapsedText" VerticalAlignment="Center" Width="60" />
+                    </Grid>
+
+                    <TextBox Grid.Row="3" x:Name="TranscriptBox" AcceptsReturn="True" TextWrapping="Wrap"
+                             PlaceholderText="Tanınan metin burada görünecek. Düzenleyebilir veya soldaki alana kopyalayabilirsiniz."
+                             VerticalContentAlignment="Top" FontSize="15" />
+
+                    <TextBlock Grid.Row="4" Text="Sonuçlar (zaman damgalı)" FontWeight="SemiBold" />
+                    <ListBox Grid.Row="5" x:Name="HistoryList" Height="120" FontSize="13">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Padding" Value="6,3" />
+                                <Setter Property="MinHeight" Value="0" />
+                            </Style>
+                        </ListBox.Styles>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Spacing="2">
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+            <TextBlock x:Name="ModelText" Classes="hint" />
+        </StackPanel>
+    </Grid>
 </Window>
