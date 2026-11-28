@@ -52,7 +52,7 @@ Komut satırından:
 dotnet run --project SpeechApp
 ```
 
-İlk dinlemede macOS mikrofon izni ister. İzin, uygulamayı başlatan programa (Rider veya Terminal) verilir. İzin verilmezse uygulama "Mikrofondan ses alınamadı" uyarısı gösterir; izni Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünden açabilirsiniz.
+İlk dinlemede macOS mikrofon izni ister. İzin, uygulamayı başlatan programa (Rider veya Terminal) verilir. İzin verilmezse macOS hata vermez, yalnızca sessiz ses gönderir; uygulama bunu fark edip "mikrofon erişimine izin vermiyor" uyarısı gösterir. İzni Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünden açabilirsiniz.
 
 Türkçe okuma için bilgisayarda Türkçe bir ses (ör. macOS'te "Yelda") kurulu olmalıdır. Türkçe sesler listenin başında gösterilir.
 
@@ -94,7 +94,13 @@ Pencere, okuma servisini yalnızca `ITextToSpeech` arayüzü üzerinden kullanı
 
 ## Ekran görüntüleri
 
-_Eklenecek (en az 2 adet)._
+Metin okunurken (durum şeridi "Metin okunuyor"):
+
+![Metin okuma](docs/metin-okuma.png)
+
+Mikrofondan alınan Türkçe konuşmanın metne çevrilmesi ve zaman damgalı sonuçlar:
+
+![Konuşma tanıma](docs/konusma-tanima.png)
 
 ## Bilinen sınırlamalar
 
