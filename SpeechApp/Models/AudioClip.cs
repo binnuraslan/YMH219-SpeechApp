@@ -22,6 +22,23 @@ public sealed class AudioClip
     /// <summary>En yüksek ses seviyesi (0-1). Sessiz kayıtları ayırt etmek için kullanılır.</summary>
     public float Peak => Samples.Length == 0 ? 0 : Samples.Max(Math.Abs);
 
+    /// <summary>
+    /// Kısık kaydın sesini, en yüksek seviye hedefe ulaşacak şekilde yükseltir.
+    /// Gürültünün aşırı büyümemesi için kazanç sınırlıdır.
+    /// </summary>
+    public AudioClip Normalize(float targetPeak = 0.9f, float maxGain = 30f)
+    {
+        float peak = Peak;
+        if (peak <= 0 || peak >= targetPeak)
+            return this;
+
+        float gain = Math.Min(targetPeak / peak, maxGain);
+        return new AudioClip(Samples.Select(sample => sample * gain).ToArray(), SampleRate);
+    }
+
+    /// <summary>Seviyeyi (0-1) desibele çevirir. 1 = 0 dB, 0.01 = -40 dB.</summary>
+    public static double ToDecibels(float level) => level <= 0 ? double.NegativeInfinity : 20 * Math.Log10(level);
+
     /// <summary>Kaydı başka bir örnekleme hızına çevirir (doğrusal ara değerleme).</summary>
     public AudioClip Resample(int targetRate)
     {

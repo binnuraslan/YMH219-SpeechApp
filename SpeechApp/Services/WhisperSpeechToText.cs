@@ -16,9 +16,10 @@ public sealed class WhisperSpeechToText : IDisposable
 
     private static readonly TimeSpan MinDuration = TimeSpan.FromSeconds(0.5);
 
-    // Bu seviyenin altındaki kayıt sessiz kabul edilir. Whisper sessizlikte
-    // uydurma metin üretebildiği için böyle kayıtlar hiç işlenmez.
-    private const float SilenceThreshold = 0.01f;
+    // Bu seviyenin (yaklaşık -50 dB) altındaki kayıt sessiz kabul edilir. Whisper sessizlikte
+    // uydurma metin üretebildiği için böyle kayıtlar hiç işlenmez. MacBook mikrofonunun
+    // sessiz ortamdaki gürültüsü yaklaşık -55 dB'dir.
+    private const float SilenceThreshold = 0.003f;
 
     private readonly string _language;
     private WhisperFactory? _factory;
@@ -60,11 +61,14 @@ public sealed class WhisperSpeechToText : IDisposable
 
         if (clip.Peak < SilenceThreshold)
             throw new SpeechServiceException(
-                "Mikrofondan ses alınamadı. Mikrofon izni verilmemiş olabilir: " +
+                $"Mikrofondan yeterli ses alınamadı (en yüksek seviye {AudioClip.ToDecibels(clip.Peak):0} dB). " +
+                "Mikrofona yakın konuşun. Seviye hiç değişmiyorsa mikrofon izni verilmemiş olabilir: " +
                 "Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünden uygulamayı açtığınız programa izin verin.");
 
         WhisperFactory factory = LoadFactory();
-        AudioClip resampled = clip.Resample(RequiredSampleRate);
+
+        // Kısık kayıtlarda tanıma başarısı düşer; ses önce yükseltilir.
+        AudioClip resampled = clip.Normalize().Resample(RequiredSampleRate);
 
         // Whisper yoğun hesap yapar; arayüz donmasın diye arka planda çalışır.
         return await Task.Run(async () =>

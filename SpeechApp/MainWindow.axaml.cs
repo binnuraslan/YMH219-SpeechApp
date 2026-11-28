@@ -71,7 +71,9 @@ public partial class MainWindow : Window
         // Kayıt sırasında mikrofon seviyesini ve süreyi göster.
         _levelTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(80), DispatcherPriority.Normal, (_, _) =>
         {
-            LevelBar.Value = _recorder.Level;
+            // Göstergeyi -60 dB ile 0 dB arasında göster; kısık ses de görünsün.
+            double decibels = AudioClip.ToDecibels(_recorder.Level);
+            LevelBar.Value = double.IsNegativeInfinity(decibels) ? 0 : Math.Clamp((decibels + 60) / 60, 0, 1);
             ElapsedText.Text = $"{_recorder.Elapsed.TotalSeconds:0.0} sn";
 
             if (_recorder.Elapsed >= MicrophoneRecorder.MaxDuration)
