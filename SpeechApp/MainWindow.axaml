@@ -51,13 +51,13 @@
                              PlaceholderText="Okunacak metni buraya yazın..."
                              VerticalContentAlignment="Top" FontSize="15" />
 
-                    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+                    <WrapPanel Grid.Row="3" ItemSpacing="8" LineSpacing="8">
                         <Button x:Name="SpeakButton" Content="▶ Oku" Click="SpeakButton_Click" />
                         <Button x:Name="PauseButton" Content="⏸ Duraklat" Click="PauseButton_Click" />
                         <Button x:Name="StopSpeakingButton" Content="■ Durdur" Click="StopSpeakingButton_Click" />
                         <Button x:Name="ClearTextButton" Content="Temizle" Click="ClearTextButton_Click" />
                         <Button x:Name="SaveTextButton" Content="Kaydet (.txt)" Click="SaveTextButton_Click" />
-                    </StackPanel>
+                    </WrapPanel>
                 </Grid>
             </Border>
 
@@ -66,12 +66,12 @@
                 <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="10">
                     <TextBlock Classes="title" Text="Konuşmayı Yazıya Çevir (Speech-to-Text)" />
 
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                    <WrapPanel Grid.Row="1" ItemSpacing="8" LineSpacing="8">
                         <Button x:Name="ListenButton" Content="● Dinlemeyi Başlat" Click="ListenButton_Click" />
                         <Button x:Name="StopListeningButton" Content="■ Durdur ve Çevir" Click="StopListeningButton_Click" />
                         <Button x:Name="ClearTranscriptButton" Content="Temizle" Click="ClearTranscriptButton_Click" />
                         <Button x:Name="SaveTranscriptButton" Content="Kaydet (.txt)" Click="SaveTranscriptButton_Click" />
-                    </StackPanel>
+                    </WrapPanel>
 
                     <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
                         <TextBlock Text="Mikrofon" VerticalAlignment="Center" />
