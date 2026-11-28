@@ -59,11 +59,17 @@ public sealed class WhisperSpeechToText : IDisposable
         if (clip.Duration < MinDuration)
             throw new SpeechServiceException("Kayıt çok kısa. Konuşmak için biraz daha bekleyin.");
 
+        // macOS mikrofon iznini vermediğinde kayıt hata vermez, yalnızca tam sıfırlardan oluşur.
+        if (clip.Peak == 0)
+            throw new SpeechServiceException(
+                "Mikrofondan hiç ses gelmedi; işletim sistemi mikrofon erişimine izin vermiyor. " +
+                "Uygulamayı Rider'dan veya Terminal uygulamasından başlatın ve mikrofon izni sorulduğunda izin verin. " +
+                "İzin daha önce reddedildiyse: Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon.");
+
         if (clip.Peak < SilenceThreshold)
             throw new SpeechServiceException(
                 $"Mikrofondan yeterli ses alınamadı (en yüksek seviye {AudioClip.ToDecibels(clip.Peak):0} dB). " +
-                "Mikrofona yakın konuşun. Seviye hiç değişmiyorsa mikrofon izni verilmemiş olabilir: " +
-                "Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünden uygulamayı açtığınız programa izin verin.");
+                "Mikrofona daha yakın ve yüksek sesle konuşun.");
 
         WhisperFactory factory = LoadFactory();
 
